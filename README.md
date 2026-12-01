@@ -52,4 +52,14 @@ npm run preview
 
 # 執行 E2E 測試
 npm run test:e2e
+
+# 部署至 GitHub Pages（自動執行 build → 檢查 /dist 存在 → gh-pages 部署）
+npm run deploy
 ```
+
+## 線上部署（GitHub Pages）
+
+- Repository：`https://github.com/MengtingKu/about-kuku`
+- Live URL：`https://mengtingku.github.io/about-kuku/`
+- 首次執行 `npm run deploy` 後，至 GitHub Repo → **Settings → Pages → Build and deployment** 選擇 Branch：`gh-pages` / `/ (root)` 並儲存即可生效。
+

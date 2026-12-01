@@ -2,6 +2,7 @@
   "name": "about-kuku-2026",
   "private": true,
   "version": "1.0.0",
+  "homepage": "https://mengtingku.github.io/about-kuku/",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +11,9 @@
     "typecheck": "vue-tsc --noEmit",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "predeploy": "npm run build && node scripts/verifyDistExists.mjs",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "lucide-vue-next": "^0.511.0",
@@ -23,6 +26,7 @@
     "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^5.2.4",
     "@vue/test-utils": "^2.4.6",
+    "gh-pages": "^6.3.0",
     "jsdom": "^26.1.0",
     "tailwindcss": "^4.1.7",
     "typescript": "~5.8.3",
