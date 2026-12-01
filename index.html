@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kuku｜資深前端工程師・2025 Vue.js 鐵人賽冠軍・2026 VueConf 講師</title>
+    <meta
+      name="description"
+      content="Kuku 個人履歷與作品集。資深前端工程師（Vue 3 / TypeScript / Tailwind 4+）、2026 VueConf 講師、2025 iThome 鐵人賽 Vue.js 組冠軍、PMP 認證。具備 0 到 1 獨立交付、跨領域風險控管與 AI 協作 200% 研發加速實績。"
+    />
+    <meta name="author" content="Kuku" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Kuku｜資深前端工程師・2025 Vue.js 鐵人賽冠軍"
+    />
+    <meta
+      property="og:description"
+      content="0 到 1 端到端獨立交付、降低 30%+ 專案變更成本、AI 協作 200% 極速救援。歡迎預約面談與合作交流。"
+    />
+    <meta name="theme-color" content="#f9f7f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131614" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem('kuku-theme-preference');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var shouldUseDark =
+            storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark);
+          if (shouldUseDark) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (error) {
+          // Ignore storage access errors in restricted browsing contexts
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

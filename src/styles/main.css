@@ -1,0 +1,506 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Noto Serif TC", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--surface-canvas);
+  --color-elevated: var(--surface-elevated);
+  --color-subtle: var(--surface-subtle);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-primary-hover);
+  --color-accent-soft: var(--accent-primary-soft);
+  --color-on-accent: var(--accent-on-solid);
+  --color-jade: var(--accent-secondary);
+  --color-jade-soft: var(--accent-secondary-soft);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-strong);
+
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+  --surface-canvas: oklch(0.968 0.009 80);
+  --surface-elevated: oklch(0.992 0.004 82);
+  --surface-subtle: oklch(0.935 0.013 78);
+  --surface-sunk: oklch(0.905 0.015 76);
+  --ink-primary: oklch(0.185 0.015 256);
+  --ink-secondary: oklch(0.365 0.016 256);
+  --ink-muted: oklch(0.475 0.014 256);
+  --accent-primary: oklch(0.535 0.165 39);
+  --accent-primary-hover: oklch(0.455 0.165 39);
+  --accent-primary-soft: oklch(0.945 0.032 42);
+  --accent-on-solid: oklch(0.992 0.002 82);
+  --accent-secondary: oklch(0.435 0.102 162);
+  --accent-secondary-soft: oklch(0.94 0.025 162);
+  --border-hairline: oklch(0.86 0.014 78);
+  --border-strong: oklch(0.74 0.016 78);
+
+  /* Celadon-inspired Warm Ceramic 3D Depth Tokens (Light) */
+  --clay-shadow:
+    0 22px 38px -22px oklch(0.24 0.02 60 / 0.28),
+    0 8px 16px -10px oklch(0.24 0.02 60 / 0.14),
+    inset 1.5px 2px 3px 0 oklch(1 0 0 / 0.92),
+    inset -2px -4px 8px 0 oklch(0.32 0.02 60 / 0.08);
+  --clay-shadow-hover:
+    0 28px 46px -20px oklch(0.24 0.02 60 / 0.34),
+    0 12px 22px -12px oklch(0.24 0.02 60 / 0.18),
+    inset 1.5px 2.5px 4px 0 oklch(1 0 0 / 0.96),
+    inset -2px -4px 9px 0 oklch(0.32 0.02 60 / 0.1);
+  --clay-shadow-sm:
+    0 10px 20px -12px oklch(0.24 0.02 60 / 0.28),
+    inset 1px 1.5px 2px 0 oklch(1 0 0 / 0.9),
+    inset -1.5px -2.5px 5px 0 oklch(0.32 0.02 60 / 0.09);
+  --clay-well:
+    inset 3px 4px 8px -2px oklch(0.26 0.02 60 / 0.2),
+    inset -2px -2px 5px 0 oklch(1 0 0 / 0.85);
+  --clay-surface-bg: linear-gradient(
+    162deg,
+    oklch(0.998 0.003 82) 0%,
+    oklch(0.986 0.006 80) 52%,
+    oklch(0.962 0.01 78) 100%
+  );
+  --clay-stave-closed-bg: linear-gradient(
+    165deg,
+    oklch(0.965 0.01 80) 0%,
+    oklch(0.928 0.015 76) 100%
+  );
+  --clay-btn-accent-bg: linear-gradient(
+    180deg,
+    oklch(0.605 0.165 41) 0%,
+    oklch(0.535 0.165 39) 48%,
+    oklch(0.475 0.162 37) 100%
+  );
+  --clay-btn-accent-shadow:
+    0 12px 22px -10px oklch(0.45 0.16 38 / 0.65),
+    inset 0 1px 0 0 oklch(1 0 0 / 0.38),
+    inset 0 -2px 4px 0 oklch(0.25 0.08 35 / 0.28);
+  --canvas-ambient:
+    radial-gradient(ellipse 80% 50% at 50% -10%, oklch(1 0.015 75 / 0.85), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 88% 22%, oklch(0.94 0.03 45 / 0.32), transparent 60%);
+}
+
+.dark {
+  color-scheme: dark;
+  /* Golffee-inspired Eye-Comfort Charcoal & Soft Sage-Emerald Dark Palette */
+  --surface-canvas: oklch(0.172 0.006 160);
+  --surface-elevated: oklch(0.216 0.007 160);
+  --surface-subtle: oklch(0.248 0.008 160);
+  --surface-sunk: oklch(0.142 0.006 160);
+  --ink-primary: oklch(0.905 0.005 160);
+  --ink-secondary: oklch(0.765 0.008 160);
+  --ink-muted: oklch(0.645 0.008 160);
+  --accent-primary: oklch(0.765 0.108 155);
+  --accent-primary-hover: oklch(0.815 0.102 155);
+  --accent-primary-soft: oklch(0.265 0.038 156);
+  --accent-on-solid: oklch(0.145 0.022 158);
+  --accent-secondary: oklch(0.785 0.068 84);
+  --accent-secondary-soft: oklch(0.265 0.028 84);
+  --border-hairline: oklch(0.305 0.009 160);
+  --border-strong: oklch(0.405 0.011 160);
+
+  /* Eye-Comfort Matte Ceramic 3D Depth Tokens (Dark) */
+  --clay-shadow:
+    0 22px 36px -18px oklch(0.05 0.008 160 / 0.72),
+    0 8px 16px -8px oklch(0.05 0.008 160 / 0.48),
+    inset 0 1px 0 0 oklch(1 0 0 / 0.08),
+    inset 0 -3px 8px 0 oklch(0.06 0.008 160 / 0.42);
+  --clay-shadow-hover:
+    0 28px 44px -16px oklch(0.04 0.008 160 / 0.82),
+    0 12px 22px -10px oklch(0.04 0.008 160 / 0.58),
+    inset 0 1px 0 0 oklch(1 0 0 / 0.12),
+    inset 0 -3px 9px 0 oklch(0.06 0.008 160 / 0.46);
+  --clay-shadow-sm:
+    0 12px 20px -10px oklch(0.05 0.008 160 / 0.65),
+    inset 0 1px 0 0 oklch(1 0 0 / 0.08),
+    inset 0 -2px 5px 0 oklch(0.06 0.008 160 / 0.36);
+  --clay-well:
+    inset 3px 4px 9px -2px oklch(0.04 0.008 160 / 0.68),
+    inset -1px -1px 3px 0 oklch(1 0 0 / 0.06);
+  --clay-surface-bg: linear-gradient(
+    162deg,
+    oklch(0.236 0.008 160) 0%,
+    oklch(0.21 0.007 160) 54%,
+    oklch(0.192 0.006 160) 100%
+  );
+  --clay-stave-closed-bg: linear-gradient(
+    165deg,
+    oklch(0.222 0.007 160) 0%,
+    oklch(0.188 0.006 160) 100%
+  );
+  --clay-btn-accent-bg: linear-gradient(
+    180deg,
+    oklch(0.81 0.102 155) 0%,
+    oklch(0.755 0.108 155) 48%,
+    oklch(0.685 0.108 155) 100%
+  );
+  --clay-btn-accent-shadow:
+    0 14px 24px -12px oklch(0.62 0.11 155 / 0.45),
+    inset 0 1px 0 0 oklch(1 0 0 / 0.35),
+    inset 0 -2px 4px 0 oklch(0.22 0.05 155 / 0.32);
+  --canvas-ambient:
+    radial-gradient(ellipse 75% 42% at 50% -10%, oklch(0.29 0.025 156 / 0.2), transparent 65%),
+    radial-gradient(ellipse 45% 36% at 86% 24%, oklch(0.27 0.018 84 / 0.12), transparent 60%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--surface-canvas);
+    background-image: var(--canvas-ambient);
+    background-attachment: fixed;
+    color: var(--ink-primary);
+    line-height: 1.72;
+    transition:
+      background-color 280ms var(--ease-expo-out),
+      color 280ms var(--ease-expo-out);
+  }
+
+  ::selection {
+    background-color: var(--accent-primary-soft);
+    color: var(--ink-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.editorial-container {
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 4vw, 2.5rem);
+}
+
+.hero-display {
+  font-size: clamp(2.1rem, 4.2vw, 3.85rem);
+  line-height: 1.16;
+  letter-spacing: -0.022em;
+}
+
+.section-heading {
+  font-size: clamp(1.55rem, 2.6vw, 2.35rem);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+
+.metric-numeral {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* Celadon-inspired Ceramic 3D Depth Utilities */
+.clay-surface {
+  background-image: var(--clay-surface-bg);
+  box-shadow: var(--clay-shadow);
+  transition:
+    transform 340ms var(--ease-expo-out),
+    box-shadow 340ms var(--ease-expo-out),
+    border-color 260ms var(--ease-expo-out);
+}
+
+.clay-interactive:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: var(--clay-shadow-hover);
+}
+
+.clay-pill {
+  background-image: var(--clay-surface-bg);
+  box-shadow: var(--clay-shadow-sm);
+  transition:
+    transform 240ms var(--ease-expo-out),
+    box-shadow 240ms var(--ease-expo-out);
+}
+
+.clay-pill:hover {
+  transform: translate3d(0, -1.5px, 0);
+}
+
+.clay-pill:active {
+  transform: translate3d(0, 1px, 0);
+  box-shadow: var(--clay-well);
+}
+
+.clay-btn-accent {
+  background-image: var(--clay-btn-accent-bg);
+  color: var(--accent-on-solid);
+  box-shadow: var(--clay-btn-accent-shadow);
+  transition:
+    transform 240ms var(--ease-expo-out),
+    box-shadow 240ms var(--ease-expo-out),
+    filter 200ms ease;
+}
+
+.clay-btn-accent:hover {
+  transform: translate3d(0, -2px, 0);
+  filter: brightness(1.04);
+}
+
+.clay-btn-accent:active {
+  transform: translate3d(0, 1px, 0);
+  filter: brightness(0.96);
+}
+
+.clay-well {
+  background-color: var(--surface-sunk);
+  box-shadow: var(--clay-well);
+}
+
+.clay-groove {
+  height: 3px;
+  border-radius: 999px;
+  background-color: var(--surface-sunk);
+  box-shadow: var(--clay-well);
+}
+
+/* Celadon Horizontal Accordion Staves (Desktop) + Vertical Accordion (Mobile) */
+.ironman-slabrow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ironman-stave {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid var(--border-hairline);
+  background-image: var(--clay-stave-closed-bg);
+  box-shadow: var(--clay-shadow-sm);
+  transition:
+    flex-grow 560ms var(--ease-expo-out),
+    transform 300ms var(--ease-expo-out),
+    box-shadow 340ms var(--ease-expo-out),
+    border-color 260ms ease;
+}
+
+.ironman-stave.is-open {
+  background-image: var(--clay-surface-bg);
+  box-shadow: var(--clay-shadow);
+  border-color: color-mix(in oklch, var(--accent-primary) 45%, var(--border-hairline));
+}
+
+@media (min-width: 1024px) {
+  .ironman-slabrow {
+    flex-direction: row;
+    height: 368px;
+    gap: 0.875rem;
+  }
+
+  .ironman-stave {
+    flex: 0 0 92px;
+    cursor: pointer;
+  }
+
+  .ironman-stave.is-open {
+    flex: 1 1 0%;
+    cursor: default;
+  }
+
+  .ironman-stave:not(.is-open):hover {
+    transform: translate3d(0, -5px, 0);
+    box-shadow: var(--clay-shadow);
+  }
+}
+
+.stave-spine-title {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--ink-primary);
+  color: var(--surface-canvas);
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: top 180ms var(--ease-expo-out);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Impeccable entrance & micro-interaction choreography */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 620;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulseNode {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.32);
+    opacity: 0.45;
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes timelineNowPip {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent-primary) 42%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 9px color-mix(in oklch, var(--accent-primary) 0%, transparent);
+  }
+}
+
+.avatar-float {
+  animation: floatGentle 5.2s ease-in-out infinite;
+}
+
+.timeline-now-node {
+  animation: timelineNowPip 2.2s ease-in-out infinite;
+}
+
+.skill-bar-fill {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 950ms var(--ease-expo-out);
+}
+
+.is-revealed .skill-bar-fill {
+  transform: scaleX(1);
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: riseIn 700ms var(--ease-expo-out) forwards;
+}
+
+.hero-delay-1 {
+  animation-delay: 60ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 150ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 240ms;
+}
+
+.hero-delay-4 {
+  animation-delay: 330ms;
+}
+
+.hero-delay-5 {
+  animation-delay: 420ms;
+}
+
+.rhythm-path-draw {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: drawLine 1400ms var(--ease-expo-out) 280ms forwards;
+}
+
+.rhythm-node-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseNode 2.8s ease-in-out infinite;
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 620ms var(--ease-expo-out),
+    transform 620ms var(--ease-expo-out);
+}
+
+.reveal-block.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition:
+    opacity 240ms var(--ease-expo-out),
+    transform 240ms var(--ease-expo-out);
+}
+
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-stagger,
+  .rhythm-path-draw,
+  .rhythm-node-ring,
+  .avatar-float,
+  .timeline-now-node,
+  .skill-bar-fill,
+  .reveal-block,
+  .page-fade-enter-active,
+  .page-fade-leave-active {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
